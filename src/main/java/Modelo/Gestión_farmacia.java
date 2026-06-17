@@ -133,7 +133,7 @@ public class Gestión_farmacia {
     
     while (It.hasNext()) {
         Medicamento Med = It.next();
-        
+        String DisponActual = "";
         if (Med.Mostrar_código().equalsIgnoreCase(Código)) {
             
             if (Med.getStock() <= 10 && Med.Disponibilidad()) {
@@ -150,9 +150,14 @@ public class Gestión_farmacia {
                     + Med.getStock() + " unidades)");
                 return true;
             
-            } else {
+            } else {                
+                if(Med.Disponibilidad()==true){
+                    DisponActual = "Disponible";
+                }else{
+                    DisponActual = "Oculta";
+                }
                 System.out.println("El producto " + Med.getNombre() 
-                    + " se encuentra disponible en el catálogo");
+                    + " No a sufrido cambios de disponibilidad: "+ DisponActual);
                 return false;
             }
         }

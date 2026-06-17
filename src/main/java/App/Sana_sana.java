@@ -136,10 +136,10 @@ public class Sana_sana {
                             try{
                                 System.out.println("Ingrese el nuevo Stock: ");
                                 int newStock = Sc.nextInt();
-                                med_Encontrado.setStock(newStock);
                                 System.out.println("Ingrese el nuevo Precio: ");
                                 double newPrecio = Sc.nextDouble();
                                 med_Encontrado.setPrecio(newPrecio);
+                                med_Encontrado.setStock(newStock);
                             }catch(Exception e){
                                 System.out.println("Rellene los campos Correctamente");
                                 break;
