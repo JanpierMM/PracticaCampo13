@@ -20,7 +20,6 @@ public class Gestión_farmacia {
             System.out.println("El código  " + Med.Mostrar_código() + " ya está registrado"); return;
         }
         Medicamentos.add(Med);
-        Medicamentos.set(0, Med);
         System.out.println("Medicamento registrado " + Med.getNombre());
     }
     
@@ -61,9 +60,10 @@ public class Gestión_farmacia {
     public void Contar_by_tipo(){
         if (!Auth.Permiso_concedido(Usuario.Rol.Administrador,Usuario.Rol.Cajero))return;
         int Comerciales =0, Genéricos =0;
-        for (Medicamento Med : Medicamentos)
+        for (Medicamento Med : Medicamentos){
             if(Med instanceof Medicamento_comercial){Comerciales++;}
             else if (Med instanceof Medicamento_genérico) {Genéricos++;}
+        }
         System.out.println("\n Conteo por tipo de medicamento ");
         System.out.println(" Comerciales " + Comerciales);
         System.out.println(" Genéricos " + Genéricos);
