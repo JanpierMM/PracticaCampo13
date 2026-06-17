@@ -3,11 +3,15 @@ Modelo\Usuario$Rol.class
 App\Sana_sana.class
 Modelo\Usuario.class
 SistemaVista\Login.class
+SistemaVista\ReporteOfertas.class
 Interfaces\Vendible.class
 Modelo\Autenticación.class
+SistemaVista\VentaMedicamento.class
 Modelo\Gestión_farmacia.class
 Modelo\Medicamento_comercial.class
 SistemaVista\FormularioPrincipal.class
 Modelo\Medicamento_genérico.class
 Modelo\Medicamento.class
+Modelo\TesteoRNF01.class
 SistemaVista\RegistrarMedicamento.class
+SistemaVista\Ofertas.class

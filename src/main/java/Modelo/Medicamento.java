@@ -20,6 +20,11 @@ public abstract class Medicamento {
     public String getNombre(){return Nombre;}
     public int getStock(){return Stock;}
     public double getPrecio(){return Precio;}
+    public void setStock(int stock){
+        this.Stock=stock;
+    }
+    public void setPrecio(double precio){
+        this.Precio=precio;}
     public boolean Disponibilidad(){return Disponible;}
     public void setDisponibilidad(boolean Disponible){this.Disponible=Disponible;}
     public String Mostrar_datos(){
