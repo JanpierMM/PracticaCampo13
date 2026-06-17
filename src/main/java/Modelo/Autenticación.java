@@ -3,20 +3,21 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package Modelo;
+import org.mindrot.jbcrypt.BCrypt;
 import java.util.ArrayList;
 public class Autenticación {
     private ArrayList<Usuario> Usuarios = new ArrayList<>();
     private Usuario Sesion_activa = null;
     public Autenticación (){
-        Usuarios.add(new Usuario ("Admin","Admin",Usuario.Rol.Administrador));
-        Usuarios.add(new Usuario ("Cajero","Cajero",Usuario.Rol.Cajero));
-        Usuarios.add(new Usuario ("Almacenero","Almacenero",Usuario.Rol.Almacenero));
+        Usuarios.add(new Usuario ("Admin",Usuario.HashContraseña("Admin"),Usuario.Rol.Administrador));
+        Usuarios.add(new Usuario ("Cajero",Usuario.HashContraseña("Cajero"),Usuario.Rol.Cajero));
+        Usuarios.add(new Usuario ("Almacenero",Usuario.HashContraseña("Almacenero"),Usuario.Rol.Almacenero));
     }
     public boolean Iniciar_sesión (String Nombre_usuario, String Constraseña){
         for (Usuario U:Usuarios){
             if(U.Autentificar(Nombre_usuario, Constraseña)){
                 Sesion_activa = U;
-                System.out.println("\n Bienvenido " + U.getNombre_usuario()+ U.getRol());
+                System.out.println("\n Bienvenido " + U.getNombre_usuario()+ " "+U.getRol());
                 return true;
             }
         }
@@ -50,7 +51,7 @@ public class Autenticación {
                 return false;
             }
         }
-        Usuarios.add(new Usuario(Nombre_usuario,Contraseña,R));
+        Usuarios.add(new Usuario(Nombre_usuario,Usuario.HashContraseña(Contraseña),R));
         System.out.println("Usuario " + Nombre_usuario + " registrado con el rol");
         return true;
     }
@@ -60,5 +61,8 @@ public class Autenticación {
         for (Usuario U: Usuarios){
            System.out.println("  • " + U);
         }
+    }
+    public static String HashContraseña(String Contraseña){
+        return BCrypt.hashpw(Contraseña, BCrypt.gensalt(12));
     }
 }

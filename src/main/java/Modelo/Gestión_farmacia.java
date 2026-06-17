@@ -9,8 +9,9 @@ import java.util.Iterator;
 public class Gestión_farmacia {
     private ArrayList<Medicamento> Medicamentos = new ArrayList();
     private Autenticación Auth;
-    public Gestión_farmacia(){
+    public Gestión_farmacia(Autenticación Auth){
         this.Medicamentos = new ArrayList<>();
+        //this.Auth=new Autenticación();//temporal
         this.Auth=Auth;
     }
     public void Registrar_medicamento(Medicamento Med){
@@ -19,6 +20,7 @@ public class Gestión_farmacia {
             System.out.println("El código  " + Med.Mostrar_código() + " ya está registrado"); return;
         }
         Medicamentos.add(Med);
+        Medicamentos.set(0, Med);
         System.out.println("Medicamento registrado " + Med.getNombre());
     }
     
